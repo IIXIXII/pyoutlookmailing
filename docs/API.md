@@ -204,9 +204,10 @@ Mistune parser with tables, strikethrough, footnotes, and bare-URL links. It use
 It can be reused sequentially; its mutable state is not intended for concurrent
 rendering. Raw HTML, Outlook conditional comments, and VML are preserved.
 
-The built-in renderer registry contains `default`, `model:fi`, `model:apt`,
-`model:unfold`, and `model:isac`, plus the aliases `model-fi`, `model-apt`,
-`model-unfold`, and `model-isac`.
+The built-in renderer registry contains `default`, `model:fi`,
+`model:france-identite`, `model:apt`, `model:unfold`, and `model:isac`, plus the
+aliases `model-fi`, `model-france-identite`, `model-apt`, `model-unfold`, and
+`model-isac`.
 Names are case-insensitive. An email context such as `{"model": "unfold"}` selects
 the corresponding renderer. Heading comments such as `<!-- model:unfold -->`
 select a renderer for that section and nested headings. Unknown selections are

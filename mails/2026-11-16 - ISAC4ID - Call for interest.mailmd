@@ -1,18 +1,21 @@
-<!-- var(conf/really_send) = false -->
+<!-- var(conf/really_send) = true -->
 <!-- var(conf/profile) = "isac" -->
-<!-- var(conf/to/list) = "florent.tournois@gmail.com" -->
-<!-- var(conf/to/list) = "helene.xu@cabinet-louis-reynaud.fr" -->
-<!-- var(conf/to/list) = "jade.pasquier@idakto.com" -->
-<!-- var(conf/to/list) = "emma.dutu@cabinet-louis-reynaud.fr" -->
-<!-- var(conf/to/list) = "stefane.mouille@cabinet-louis-reynaud.fr" -->
+<!-- var(conf/to/excel_file) = "mail_list.xlsx"                             -->
+<!-- var(conf/to/excel_column_name) = "APTITUDEBB2"                         -->
+<!-- var(conf/to/excel_column_name) = "MOU2026"                             -->
+<!-- var(conf/to/excel_column_name) = "UNFOLD2026"                             -->
+<!-- var(conf/to/excel_column_name) = "ALLFR2026"                             -->
+<!-- var(conf/to/excel_column_name) = "APTITUDE202607FULL"                             -->
+<!-- var(conf/to/excel_column_name) = "MOLDOVA"                             -->
+<!-- var(conf/to/excel_column_name) = "EUDIWPACT"                             -->
+<!-- var(conf/to/excel_column_name) = "EndPotentialEN"                             -->
+<!-- var(conf/to/excel_column_name) = "EndPotentialFR"                             -->
+<!-- var(conf/to/excel_column_name) = "EmailAptitudePartners"                             -->
 
 <!-- var(subject) = "[ISAC4] Call for founding members – European ISAC for Identity & Trust Services" -->
 <!-- var(summary) = "We are forming the founding community now, with the ISAC planned to run in early 2027. Write to contact@isac4id.eu to arrange a short briefing." -->
 <!-- var(author) = "Florent Tournois" -->
 <!-- var(signoff) = "Kind regards," -->
-
-
-TEST TEST TEST
 
 Dear colleagues,
 

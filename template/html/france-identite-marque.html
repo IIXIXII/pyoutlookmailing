@@ -1,0 +1,122 @@
+{#- France Identité : gabarit de courriel avec la marque (bloc-marque officiel).
+    Proposition du 16 décembre 2026, à valider. Reprend le thème et les composants
+    du modèle « france-identite » ; ajoute un visuel d'en-tête (par défaut
+    france-identite_hero-mail_800px.png) et un titre facultatif. Couleurs : palette MOD-02 v2.
+    Liens en bleu France avant et après clic ; boutons button2 à texte blanc. -#}
+{%- import 'france-identite-theme.j2' as theme with context -%}
+{%- set _brand = brand | default('France Identité', true) -%}
+{%- set _headline = headline | default('', true) -%}
+{%- set _hero = hero | default('france-identite_hero-mail_800px.png', true) -%}
+{%- set _hero_alt = hero_alt | default('République française – France Identité', true) -%}
+{%- set _navy = fi_title | default('#00006D', true) -%}
+{%- set _page = fi_page | default('#E5E5F4', true) -%}
+{%- set _site = website_url | default('https://france-identite.gouv.fr/') | trim -%}
+{%- if not (_site.lower().startswith('https://') or _site.lower().startswith('http://')) -%}
+  {%- set _site = '' -%}
+{%- endif -%}
+<!doctype html>
+<html lang="{{ lang | default('fr', true) }}" xmlns="http://www.w3.org/1999/xhtml" xmlns:o="urn:schemas-microsoft-com:office:office">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="x-apple-disable-message-reformatting">
+  <meta name="format-detection" content="telephone=no,date=no,address=no,email=no">
+  <meta name="color-scheme" content="light">
+  <meta name="supported-color-schemes" content="light">
+  <title>{{ subject | default(_brand, true) }}</title>
+  <style type="text/css">
+    body { margin:0; padding:0; -webkit-text-size-adjust:100%; -ms-text-size-adjust:100%; }
+    table { mso-table-lspace:0pt; mso-table-rspace:0pt; }
+    img { border:0; outline:none; text-decoration:none; -ms-interpolation-mode:bicubic; }
+    /* Liens : même couleur avant et après clic */
+    .fim-content a:link, .fim-content a:visited, .fim-content a:hover, .fim-content a:active { color:{{ theme.accent }}; }
+    .fim-content a.button2-link:link, .fim-content a.button2-link:visited, .fim-content a.button2-link:hover,
+    .fim-content a.button2-link:active, .fim-content a.button2-link span { color:#FFFFFF !important; }
+    /* Outlook (Windows) : neutralise la couleur des liens suivis */
+    span.MsoHyperlink { mso-style-priority:99; color:inherit; }
+    span.MsoHyperlinkFollowed { mso-style-priority:99; color:inherit; }
+    /* iOS : dates et adresses détectées automatiquement */
+    a[x-apple-data-detectors] { color:inherit !important; text-decoration:none !important; font-size:inherit !important;
+      font-family:inherit !important; font-weight:inherit !important; line-height:inherit !important; }
+    .fim-content ul, .fim-content ol { margin:0 0 16px 0; padding-left:24px; }
+    .fim-content li { padding:0 0 4px 0; font-family:{{ theme.font }}; font-size:16px; line-height:26px; color:{{ theme.ink }}; }
+    .fim-content blockquote { margin:20px 0; padding:0 0 0 16px; border-left:3px solid {{ theme.accent }}; }
+    .fim-content table.table { width:100%; border-collapse:collapse; margin:0 0 16px 0; }
+    .fim-content table.table th { background-color:{{ _page }}; color:{{ _navy }}; }
+    .fim-content table.table th, .fim-content table.table td { padding:10px; border:1px solid {{ theme.rule }}; text-align:left; font-size:15px; line-height:22px; }
+    @media only screen and (max-width:600px) {
+      .fim-page { padding:0 !important; }
+      .fim-content, .fim-signature { padding-left:24px !important; padding-right:24px !important; }
+      .fim-headline { font-size:22px !important; line-height:30px !important; }
+    }
+  </style>
+  <!--[if mso]>
+  <xml><o:OfficeDocumentSettings><o:AllowPNG/><o:PixelsPerInch>96</o:PixelsPerInch></o:OfficeDocumentSettings></xml>
+  <![endif]-->
+</head>
+<body bgcolor="{{ _page }}" style="margin:0;padding:0;background-color:{{ _page }};color:{{ theme.ink }};">
+  <div aria-hidden="true" style="display:none;font-size:1px;line-height:1px;max-height:0;max-width:0;opacity:0;overflow:hidden;mso-hide:all;">{{ summary | default('') }}&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;</div>
+  <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0" bgcolor="{{ _page }}"
+         style="width:100%;border-collapse:collapse;background-color:{{ _page }};">
+    <tr>
+      <td class="fim-page" align="center" valign="top" style="padding:28px 12px;">
+        <!--[if mso]><table role="presentation" align="center" width="{{ theme.width }}" border="0" cellpadding="0" cellspacing="0"><tr><td><![endif]-->
+        <table role="presentation" align="center" width="100%" border="0" cellpadding="0" cellspacing="0"
+               style="width:100%;max-width:{{ theme.width }}px;border-collapse:collapse;">
+
+          {#- Carte blanche, filet bleu France en tête -#}
+          <tr><td height="4" bgcolor="{{ theme.accent }}" style="height:4px;font-size:0;line-height:4px;mso-line-height-rule:exactly;background-color:{{ theme.accent }};">&nbsp;</td></tr>
+          <tr>
+            <td bgcolor="#FFFFFF" style="background-color:#FFFFFF;">
+              <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;font-family:{{ theme.font }};">
+
+                {#- En-tête : visuel France Identité, pleine largeur -#}
+                <tr>
+                  <td style="padding:0;font-size:0;line-height:0;">
+                    {% if _site %}<a href="{{ _site }}" style="text-decoration:none;">{% endif %}<img src="cid:{{ _hero }}" width="{{ theme.width }}" border="0" alt="{{ _hero_alt }}"
+                         style="display:block;width:100%;max-width:{{ theme.width }}px;height:auto;border:0;">{% if _site %}</a>{% endif %}
+                  </td>
+                </tr>
+                <tr>
+                  <td style="padding:0 40px;" class="fim-content">
+                    <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;">
+                      <tr><td height="1" bgcolor="{{ theme.rule }}" style="height:1px;font-size:0;line-height:1px;mso-line-height-rule:exactly;background-color:{{ theme.rule }};">&nbsp;</td></tr>
+                    </table>
+                  </td>
+                </tr>
+
+                {#- Corps -#}
+                <tr>
+                  <td class="fim-content" style="padding:32px 40px 8px;font-family:{{ theme.font }};
+                      font-size:16px;line-height:26px;mso-line-height-rule:exactly;color:{{ theme.ink }};text-align:left;word-wrap:break-word;">
+                    {% if _headline %}<h1 class="fim-headline" style="margin:0 0 24px 0;padding:0;font-family:{{ theme.font }};
+                        font-size:26px;line-height:34px;mso-line-height-rule:exactly;font-weight:700;color:{{ _navy }};">{{ _headline }}</h1>{% endif %}
+                    {{ content }}
+                  </td>
+                </tr>
+
+                {#- Signature : affichée si author est renseigné -#}
+                {% if author is defined and author %}
+                <tr>
+                  <td class="fim-signature" style="padding:8px 40px 36px;font-family:{{ theme.font }};
+                      font-size:16px;line-height:26px;mso-line-height-rule:exactly;color:{{ theme.ink }};">
+                    {% if signoff | default('Bien cordialement,') %}<p style="margin:0 0 14px 0;padding:0;font-size:16px;line-height:26px;mso-line-height-rule:exactly;">{{ signoff | default('Bien cordialement,') }}</p>{% endif %}
+                    <p style="margin:0;padding:0;font-size:16px;line-height:24px;mso-line-height-rule:exactly;font-weight:700;color:{{ _navy }};">{{ author }}</p>
+                    {% if role is defined and role %}<p style="margin:0;padding:0;font-size:14px;line-height:22px;mso-line-height-rule:exactly;color:{{ theme.ink }};">{{ role }}</p>{% endif %}
+                    {% if service is defined and service %}<p style="margin:0;padding:0;font-size:14px;line-height:22px;mso-line-height-rule:exactly;color:{{ theme.ink }};">{{ service }}</p>{% endif %}
+                  </td>
+                </tr>
+                {% else %}
+                <tr><td height="28" style="height:28px;font-size:0;line-height:28px;">&nbsp;</td></tr>
+                {% endif %}
+              </table>
+            </td>
+          </tr>
+
+        </table>
+        <!--[if mso]></td></tr></table><![endif]-->
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

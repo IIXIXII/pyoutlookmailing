@@ -521,6 +521,33 @@ class RendererApt(RendererDefault, ContextManagment):
         ).render(context)
 
 
+class RendererFranceIdentite(RendererApt):
+    """Render restrained France Identité headings, paragraphs, and links."""
+
+    template_prefix = "france-identite"
+
+    # --------------------------------------------------------------------------
+    @staticmethod
+    def generate(**kwargs):
+        """Create a France Identité renderer with the shared email context."""
+        return RendererFranceIdentite(
+            jinja_env=kwargs["jinja_env"], context=kwargs["context"]
+        )
+
+    # --------------------------------------------------------------------------
+    def link(self, link, title, text):
+        """Style ordinary links while preserving explicit link models."""
+        context = {**self.context, **read_instructions(text)}
+        context["link"] = {
+            "url": safe_link(link),
+            "name": Markup(strip_xml_comment(text)),
+        }
+        if title is not None:
+            context["link"]["title"] = title
+        template = context.get("link-model", "france-identite-link-normal")
+        return self.jinja_env.get_template(template + ".j2").render(context)
+
+
 class RendererIsac(RendererApt):
     """Render ISAC typography and optional Markdown benefit cards."""
 
@@ -640,6 +667,12 @@ class RendererUnfold(RendererApt):
 RendererGenerator.register("default", RendererDefault.generate)
 RendererGenerator.register("model:fi", RendererFi.generate)
 RendererGenerator.register("model-fi", RendererFi.generate)
+RendererGenerator.register(
+    "model:france-identite", RendererFranceIdentite.generate
+)
+RendererGenerator.register(
+    "model-france-identite", RendererFranceIdentite.generate
+)
 RendererGenerator.register("model:apt", RendererApt.generate)
 RendererGenerator.register("model-apt", RendererApt.generate)
 RendererGenerator.register("model:isac", RendererIsac.generate)

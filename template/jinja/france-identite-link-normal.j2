@@ -1,0 +1,5 @@
+{%- import 'france-identite-theme.j2' as theme with context -%}
+{%- if link is defined and link.url -%}
+<a href="{{ link.url }}"{% if link.title is defined %} title="{{ link.title }}"{% endif %}
+   style="color:{{ theme.accent }};text-decoration:underline;"><span style="color:{{ theme.accent }};text-decoration:underline;">{{ link.name }}</span></a>
+{%- endif -%}

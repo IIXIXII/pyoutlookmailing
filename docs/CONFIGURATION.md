@@ -240,8 +240,8 @@ earlier deliveries; the application stops and does not retry automatically.
 
 ## Templates, images, and attachments
 
-The wheel includes a basic standalone template. FI, APTITUDE, UNFOLD, and ISAC
-templates and their images remain in the repository. For a configuration in `mails/`:
+The wheel includes a basic standalone template. FI, France Identité, APTITUDE,
+UNFOLD, and ISAC templates remain in the repository. For a configuration in `mails/`:
 
 ```yaml
 paths:
@@ -255,10 +255,14 @@ email:
 ```
 
 The outer template receives the prepared `email` fields as its context. `content`
-contains the rendered HTML fragment. Renderer models are `fi`, `apt`, `unfold`,
-and `isac`; omitting `model` uses the default components. Heading-level renderer
+contains the rendered HTML fragment. Renderer models are `fi`, `france-identite`,
+`apt`, `unfold`, and `isac`; omitting `model` uses the default components. Heading-level renderer
 instructions can also select a model, for example `# Heading <!-- model:unfold -->`.
 See [Rendering extensions](API.md#rendering-extensions) for component details.
+
+For a restrained France Identité layout, select `model: france-identite` and
+`template: france-identite.html`. See the [France Identité guide](FRANCE_IDENTITE.md)
+for the complete Markdown example, Upref profile, and presentation variables.
 
 For the ISAC navy-and-blue design, select `model: isac` and `template: isac.html`.
 See the [ISAC template guide](ISAC.md) for its complete Markdown example,

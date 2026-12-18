@@ -1,0 +1,36 @@
+<!-- var(conf/really_send) = false -->
+<!-- var(conf/to/list) = "recipient@example.org" -->
+<!-- var(conf/paths/root) = ".." -->
+<!-- var(conf/paths/jinja) = "template/jinja" -->
+<!-- var(conf/paths/template) = "template/html" -->
+<!-- var(conf/paths/img) = "template/img" -->
+<!-- var(model) = "france-identite" -->
+<!-- var(template) = "france-identite-marque.html" -->
+<!-- var(lang) = "fr" -->
+<!-- var(subject) = "France Identité | [Objet du message]" -->
+<!-- var(summary) = "[Action attendue et échéance, en une phrase.]" -->
+<!-- var(headline) = "[Titre du message]" -->
+<!-- var(author) = "Florent Tournois" -->
+<!-- var(role) = "[Fonction à confirmer]" -->
+
+Bonjour,
+
+[Phrase d'ouverture : ce qui se passe, quand, et ce que le lecteur doit faire.]
+
+## [Premier point]
+
+[Deux ou trois phrases de faits, datés et sourcés.]
+
+- [Élément 1]
+- [Élément 2]
+- [Élément 3]
+
+[<!-- link-model=button2 --><!-- color=#000091 -->Découvrir France Identité](https://france-identite.gouv.fr/ "Ouvrir le site France Identité")
+
+## [Second point]
+
+[Informations pratiques : date, lieu, contact.]
+
+| Date | Lieu | Inscription |
+| --- | --- | --- |
+| [jour et date] | [lieu] | [échéance] |

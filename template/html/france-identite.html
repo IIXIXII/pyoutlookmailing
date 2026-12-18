@@ -1,0 +1,105 @@
+{%- import 'france-identite-theme.j2' as theme with context -%}
+{%- set _brand = brand | default('France Identité', true) -%}
+{%- set _headline = headline | default('', true) -%}
+{%- set _site = website_url | default('https://france-identite.gouv.fr/') | trim -%}
+{%- if not (_site.lower().startswith('https://') or _site.lower().startswith('http://')) -%}
+  {%- set _site = '' -%}
+{%- endif -%}
+<!doctype html>
+<html lang="{{ lang | default('fr', true) }}" xmlns="http://www.w3.org/1999/xhtml" xmlns:o="urn:schemas-microsoft-com:office:office">
+<head>
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="x-apple-disable-message-reformatting">
+  <meta name="format-detection" content="telephone=no,date=no,address=no,email=no">
+  <meta name="color-scheme" content="light">
+  <meta name="supported-color-schemes" content="light">
+  <title>{{ subject | default(_brand, true) }}</title>
+  <style type="text/css">
+    body { margin:0; padding:0; -webkit-text-size-adjust:100%; -ms-text-size-adjust:100%; }
+    table { mso-table-lspace:0pt; mso-table-rspace:0pt; }
+    img { border:0; outline:none; text-decoration:none; -ms-interpolation-mode:bicubic; max-width:100%; height:auto; }
+    .france-identite-content ul, .france-identite-content ol { margin:0 0 16px 0; padding-left:24px; }
+    .france-identite-content li { padding:0 0 4px 0; font-family:{{ theme.font }}; font-size:16px; line-height:26px; color:{{ theme.ink }}; }
+    .france-identite-content blockquote { margin:20px 0; padding:0 0 0 16px; border-left:2px solid {{ theme.rule }}; }
+    .france-identite-content table.table { width:100%; border-collapse:collapse; margin:0 0 16px 0; }
+    .france-identite-content table.table th, .france-identite-content table.table td { padding:10px; border:1px solid {{ theme.rule }}; text-align:left; }
+    @media only screen and (max-width:600px) {
+      .france-identite-page { padding:12px 0 !important; }
+      .france-identite-header, .france-identite-content, .france-identite-signature, .france-identite-footer {
+        padding-left:24px !important; padding-right:24px !important;
+      }
+      .france-identite-headline { font-size:22px !important; line-height:30px !important; }
+    }
+  </style>
+  <!--[if mso]>
+  <xml><o:OfficeDocumentSettings><o:AllowPNG/><o:PixelsPerInch>96</o:PixelsPerInch></o:OfficeDocumentSettings></xml>
+  <![endif]-->
+</head>
+<body bgcolor="#FFFFFF" style="margin:0;padding:0;background-color:#FFFFFF;color:{{ theme.ink }};">
+  <div aria-hidden="true" style="display:none;font-size:1px;line-height:1px;max-height:0;max-width:0;opacity:0;overflow:hidden;mso-hide:all;">{{ summary | default('') }}</div>
+  <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0" bgcolor="#FFFFFF"
+         style="width:100%;border-collapse:collapse;background-color:#FFFFFF;">
+    <tr>
+      <td class="france-identite-page" align="center" valign="top" style="padding:24px 12px;">
+        <!--[if mso]><table role="presentation" align="center" width="{{ theme.width }}" border="0" cellpadding="0" cellspacing="0"><tr><td><![endif]-->
+        <table class="france-identite-frame" role="presentation" align="center" width="100%" border="0" cellpadding="0" cellspacing="0" bgcolor="#FFFFFF"
+               style="width:100%;max-width:{{ theme.width }}px;border-collapse:collapse;background-color:#FFFFFF;font-family:{{ theme.font }};">
+          <tr>
+            <td class="france-identite-header" style="padding:16px 40px 20px;">
+              <p style="margin:0;padding:0;font-family:{{ theme.font }};font-size:18px;line-height:26px;
+                  mso-line-height-rule:exactly;font-weight:700;color:{{ theme.accent }};">{{ _brand }}</p>
+              {% if service is defined and service %}<p style="margin:4px 0 0 0;padding:0;font-family:{{ theme.font }};
+                  font-size:14px;line-height:22px;mso-line-height-rule:exactly;color:{{ theme.muted }};">{{ service }}</p>{% endif %}
+            </td>
+          </tr>
+          <tr>
+            <td style="padding:0 40px;" class="france-identite-header">
+              <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;">
+                <tr><td height="2" bgcolor="{{ theme.accent }}" style="height:2px;font-size:0;line-height:2px;mso-line-height-rule:exactly;background-color:{{ theme.accent }};">&nbsp;</td></tr>
+              </table>
+            </td>
+          </tr>
+          <tr>
+            <td class="france-identite-content" style="padding:28px 40px 8px;font-family:{{ theme.font }};
+                font-size:16px;line-height:26px;mso-line-height-rule:exactly;color:{{ theme.ink }};text-align:left;word-wrap:break-word;">
+              {% if _headline %}<h1 class="france-identite-headline" style="margin:0 0 24px 0;padding:0;font-family:{{ theme.font }};
+                  font-size:24px;line-height:32px;mso-line-height-rule:exactly;font-weight:700;color:{{ theme.ink }};">{{ _headline }}</h1>{% endif %}
+              {{ content }}
+            </td>
+          </tr>
+          {% if author is defined and author %}
+          <tr>
+            <td class="france-identite-signature" style="padding:8px 40px 28px;font-family:{{ theme.font }};
+                font-size:16px;line-height:26px;mso-line-height-rule:exactly;color:{{ theme.ink }};">
+              {% if signoff | default('Bien cordialement,') %}<p style="margin:0 0 12px 0;padding:0;font-size:16px;line-height:26px;
+                  mso-line-height-rule:exactly;">{{ signoff | default('Bien cordialement,') }}</p>{% endif %}
+              <p style="margin:0;padding:0;font-size:16px;line-height:26px;mso-line-height-rule:exactly;font-weight:700;">{{ author }}</p>
+              {% if role is defined and role %}<p style="margin:0;padding:0;font-size:14px;line-height:22px;color:{{ theme.muted }};">{{ role }}</p>{% endif %}
+            </td>
+          </tr>
+          {% endif %}
+          {% if _site or footer_text is defined and footer_text %}
+          <tr>
+            <td class="france-identite-footer" style="padding:0 40px 16px;">
+              <table role="presentation" width="100%" border="0" cellpadding="0" cellspacing="0" style="width:100%;border-collapse:collapse;">
+                <tr>
+                  <td style="padding:16px 0 0 0;border-top:1px solid {{ theme.rule }};font-family:{{ theme.font }};
+                      font-size:13px;line-height:20px;mso-line-height-rule:exactly;color:{{ theme.muted }};">
+                    {% if _site %}<p style="margin:0;padding:0;font-size:13px;line-height:20px;">
+                      <a href="{{ _site }}" style="color:{{ theme.accent }};text-decoration:underline;">{{ website_label | default('france-identite.gouv.fr', true) }}</a>
+                    </p>{% endif %}
+                    {% if footer_text is defined and footer_text %}<p style="margin:4px 0 0 0;padding:0;font-size:13px;line-height:20px;">{{ footer_text }}</p>{% endif %}
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+          {% endif %}
+        </table>
+        <!--[if mso]></td></tr></table><![endif]-->
+      </td>
+    </tr>
+  </table>
+</body>
+</html>

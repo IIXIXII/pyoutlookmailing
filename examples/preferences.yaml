@@ -9,6 +9,16 @@ paths:
 email:
   template: email.html
 profiles:
+  france-identite:
+    email:
+      template: france-identite.html
+      model: france-identite
+      lang: fr
+      brand: "France Identité"
+      author: "Florent Tournois"
+      role: "France Identité"
+      signoff: "Bien cordialement,"
+      fi_width: 720
   ebw:
     email:
       template: std3.html

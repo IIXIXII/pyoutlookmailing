@@ -1,0 +1,34 @@
+<!-- var(conf/really_send) = false -->
+<!-- var(conf/to/list) = "recipient@example.org" -->
+<!-- var(conf/paths/root) = ".." -->
+<!-- var(conf/paths/jinja) = "template/jinja" -->
+<!-- var(conf/paths/template) = "template/html" -->
+<!-- var(conf/paths/img) = "template/img" -->
+<!-- var(conf/paths/base_search) = "examples" -->
+<!-- var(conf/paths/base_search) = "." -->
+<!-- var(conf/paths/base_search) = "mails" -->
+<!-- var(model) = "france-identite" -->
+<!-- var(template) = "france-identite.html" -->
+<!-- var(lang) = "fr" -->
+<!-- var(subject) = "France Identité — suivi de nos échanges" -->
+<!-- var(summary) = "Les points de suivi et les prochaines étapes." -->
+<!-- var(author) = "Florent Tournois" -->
+<!-- var(role) = "France Identité" -->
+
+Bonjour,
+
+À la suite de nos échanges, vous trouverez ci-dessous une synthèse des points à préciser et des prochaines étapes.
+
+## Points à préciser
+
+- Le périmètre et les besoins identifiés.
+- Les interlocuteurs à associer aux travaux.
+- Le calendrier et les éléments attendus pour la suite.
+
+## Prochaines étapes
+
+Je vous propose de consolider ces éléments avant notre prochain échange. Vous pouvez me transmettre vos remarques et compléments en réponse à ce message.
+
+Pour plus d’informations sur le service, vous pouvez consulter le [site France Identité](https://france-identite.gouv.fr/).
+
+Je vous remercie pour votre contribution et reste à votre disposition.
